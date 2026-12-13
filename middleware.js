@@ -15,8 +15,7 @@ function auth(req, res, next){
         return next();
     }
 
-    // RSA signatures only: a key that isn't a public key is never used as an HMAC secret
-    jwt.verify(req.query.prof, publicKey, { algorithms: ['RS256', 'RS384', 'RS512'] }, function(err, decoded) {
+    jwt.verify(req.query.prof, publicKey, function(err, decoded) {
             if(err){
                 console.log(err);
                 return next();
